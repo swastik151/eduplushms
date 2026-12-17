@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f2e9">
+  <title>EduPulse — School, in sync.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div id="toast" class="toast" role="status"></div>
+  <main id="authView" class="auth-layout">
+    <section class="auth-intro">
+      <div class="brand"><span class="brand-mark">e</span><span>EduPulse</span></div>
+      <div class="intro-copy">
+        <span class="eyebrow">A calmer way to run your school</span>
+        <h1>Every school day,<br><em>in sync.</em></h1>
+        <p>Attendance, classes and updates — all together in one simple space.</p>
+        <div class="intro-art" aria-hidden="true">
+          <div class="art-card art-card-main"><span class="art-icon">✓</span><b>Attendance saved</b><small>Your class is up to date</small><div class="art-progress"><i></i></div></div>
+          <div class="art-card art-card-side"><span class="dot"></span><b>Good morning!</b><small>Ready for a new day?</small></div>
+          <div class="art-sun"></div>
+        </div>
+      </div>
+      <div class="intro-foot">Made for teachers, students and families.</div>
+    </section>
+    <section class="auth-panel">
+      <div class="auth-box">
+        <div class="mobile-brand brand"><span class="brand-mark">e</span><span>EduPulse</span></div>
+        <span class="eyebrow">WELCOME TO EDUPULSE</span>
+        <h2 id="authHeading">Welcome back</h2>
+        <p class="muted" id="authSub">Sign in to continue to your school space.</p>
+        <form id="authForm">
+          <label>Email address<input id="email" type="email" placeholder="you@school.com" autocomplete="email" required></label>
+          <label>Password<input id="password" type="password" placeholder="Enter your password" autocomplete="current-password" minlength="6" required></label>
+          <div id="registerFields" class="hidden">
+            <label>Your full name<input id="fullName" type="text" placeholder="e.g. Aanya Sharma"></label>
+            <label>I am a
+              <select id="role"><option value="student">Student</option><option value="teacher">Teacher</option><option value="parent">Parent</option></select>
+            </label>
+          </div>
+          <button class="btn btn-primary full" id="authSubmit" type="submit">Sign in <span>→</span></button>
+        </form>
+        <p class="auth-switch"><span id="switchText">New to EduPulse?</span> <button id="switchMode" class="text-btn" type="button">Create an account</button></p>
+        <p class="tiny muted">Your school workspace is private to your account.</p>
+      </div>
+    </section>
+  </main>
+
+  <main id="appView" class="app-shell hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand side-brand"><span class="brand-mark">e</span><span>EduPulse</span></div>
+      <div class="workspace"><span class="workspace-icon">✳</span><div><b>My school</b><small>School workspace</small></div><span class="chevron">⌄</span></div>
+      <p class="nav-label">WORKSPACE</p>
+      <nav class="main-nav">
+        <button class="nav-item active" data-page="overview"><span>▦</span> Overview</button>
+        <button class="nav-item" data-page="attendance"><span>◷</span> Attendance</button>
+        <button class="nav-item" data-page="classes"><span>▤</span> Classes & students</button>
+        <button class="nav-item" data-page="marks"><span>✎</span> Marks</button>
+        <button class="nav-item" data-page="notices"><span>▧</span> Notices</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><span>✦</span><b>Need a hand?</b><small>Ask your school admin for help.</small></div>
+        <button class="profile-mini" id="profileButton"><span class="avatar" id="avatarInitial">U</span><span class="profile-text"><b id="sideName">Your account</b><small id="sideRole">Member</small></span><span class="more">···</span></button>
+        <button class="signout-btn" id="signOut">↪ Sign out</button>
+      </div>
+    </aside>
+
+    <section class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+        <div class="crumb">My school <span>/</span> <b id="pageCrumb">Overview</b></div>
+        <div class="top-actions"><span class="today-pill" id="todayLabel"></span><span class="top-avatar" id="topAvatar">U</span></div>
+      </header>
+      <div class="page-content">
+        <section id="page-overview" class="page active">
+          <div class="welcome-row"><div><span class="eyebrow" id="welcomeDate">YOUR SCHOOL AT A GLANCE</span><h1>Good day, <span id="welcomeName">there</span> <span class="wave">✳</span></h1><p class="muted">Here’s what’s happening in your school today.</p></div><button class="btn btn-primary" data-goto="attendance">Take attendance <span>→</span></button></div>
+          <div class="stat-grid">
+            <article class="stat-card"><div class="stat-top"><span>Students</span><span class="stat-icon peach">♙</span></div><strong id="studentCount">—</strong><small class="muted">Registered students</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Classes</span><span class="stat-icon lilac">▤</span></div><strong id="classCount">—</strong><small class="muted">Your school groups</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Present today</span><span class="stat-icon mint">✓</span></div><strong id="presentCount">—</strong><small class="muted">Marked present today</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Notices</span><span class="stat-icon yellow">▧</span></div><strong id="noticeCount">—</strong><small class="muted">School announcements</small></article>
+          </div>
+          <div class="content-grid">
+            <article class="panel attendance-panel"><div class="panel-heading"><div><span class="eyebrow">TODAY</span><h3>Attendance snapshot</h3></div><button class="text-btn" data-goto="attendance">View attendance →</button></div><div class="attendance-empty" id="attendanceSnapshot"><div class="empty-icon">◷</div><b>Your attendance overview</b><p>Once attendance is marked, your daily summary will appear here.</p><button class="btn btn-soft" data-goto="attendance">Open attendance</button></div></article>
+            <article class="panel notice-panel"><div class="panel-heading"><div><span class="eyebrow">KEEP IN THE LOOP</span><h3>Latest notices</h3></div><button class="text-btn" data-goto="notices">See all →</button></div><div id="overviewNotices" class="notice-list"><p class="muted">No notices yet.</p></div></article>
+          </div>
+        </section>
+
+        <section id="page-attendance" class="page">
+          <div class="page-heading"><div><span class="eyebrow">DAILY RECORDS</span><h1>Attendance</h1><p class="muted">Mark students present or absent for today.</p></div><div class="heading-tools"><input id="attendanceDate" type="date"><button class="btn btn-primary" id="saveAttendance">Save attendance</button></div></div>
+          <div class="panel">
+            <div class="toolbar"><select id="attendanceClass"><option value="">All classes</option></select><input id="studentSearch" type="search" placeholder="Search student..."></div>
+            <div class="table-wrap"><table><thead><tr><th>STUDENT</th><th>CLASS</th><th>STATUS</th></tr></thead><tbody id="attendanceRows"><tr><td colspan="3" class="empty-cell">Add students in Classes & students to begin.</td></tr></tbody></table></div>
+          </div>
+        </section>
+
+        <section id="page-classes" class="page">
+          <div class="page-heading"><div><span class="eyebrow">YOUR SCHOOL DIRECTORY</span><h1>Classes & students</h1><p class="muted">Organise your classes and keep student records together.</p></div></div>
+          <div class="split-grid">
+            <article class="panel"><div class="panel-heading"><div><span class="eyebrow">CLASSROOMS</span><h3>Add a class</h3></div></div><form id="classForm" class="inline-form"><input id="className" placeholder="e.g. Grade 8 - A" required><button class="btn btn-primary">Add class</button></form><div id="classList" class="simple-list"></div></article>
+            <article class="panel"><div class="panel-heading"><div><span class="eyebrow">STUDENT DIRECTORY</span><h3>Add a student</h3></div></div><form id="studentForm" class="stack-form"><input id="studentName" placeholder="Student full name" required><select id="studentClass" required><option value="">Choose a class</option></select><input id="studentEmail" type="email" placeholder="Email (optional)"><button class="btn btn-primary">Add student</button></form><div id="studentList" class="simple-list"></div></article>
+          </div>
+        </section>
+
+        <section id="page-marks" class="page">
+          <div class="page-heading"><div><span class="eyebrow">ACADEMIC RECORDS</span><h1>Marks</h1><p class="muted">Record and review student scores.</p></div></div>
+          <div class="panel"><form id="marksForm" class="marks-form"><select id="marksStudent" required><option value="">Choose student</option></select><input id="subject" placeholder="Subject" required><input id="score" type="number" min="0" max="100" placeholder="Score / 100" required><button class="btn btn-primary">Save mark</button></form><div class="table-wrap"><table><thead><tr><th>STUDENT</th><th>SUBJECT</th><th>SCORE</th><th>DATE</th></tr></thead><tbody id="marksRows"><tr><td colspan="4" class="empty-cell">No marks recorded yet.</td></tr></tbody></table></div></div>
+        </section>
+
+        <section id="page-notices" class="page">
+          <div class="page-heading"><div><span class="eyebrow">SCHOOL UPDATES</span><h1>Notices</h1><p class="muted">Share important updates with your school community.</p></div></div>
+          <div class="panel notice-compose"><form id="noticeForm"><textarea id="noticeText" rows="3" placeholder="Write an announcement for your school..." required></textarea><div class="compose-bottom"><small class="muted">Be clear and helpful.</small><button class="btn btn-primary">Publish notice</button></div></form></div>
+          <div id="noticeFeed" class="notice-feed"></div>
+        </section>
+      </div>
+      <footer class="footer">EduPulse <span>•</span> A little more organised, every day.</footer>
+    </section>
+  </main>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
