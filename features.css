@@ -1,0 +1,16 @@
+/* EduPulse feature add-on: cream theme, responsive */
+.feature-nav-item{border:0;background:transparent;text-align:left;padding:12px 13px;border-radius:9px;color:#777166;font-size:12px;font-weight:600;display:flex;align-items:center;gap:13px;width:100%;cursor:pointer}
+.feature-nav-item:hover,.feature-nav-item.active{background:#fffaf1;color:#96543d}
+.ep-feature-page{display:none}.ep-feature-page.active{display:block}
+.ep-feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}
+.ep-feature-card{background:#fffefa;border:1px solid #eee8dc;border-radius:15px;padding:18px;box-shadow:0 14px 40px rgba(76,61,42,.04);min-width:0}
+.ep-feature-card small{color:#89847b}.ep-feature-card strong{display:block;font:800 28px Manrope,sans-serif;margin:10px 0 3px}
+.ep-feature-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.ep-feature-toolbar select,.ep-feature-toolbar input,.ep-feature-form input,.ep-feature-form select{border:1px solid #eee8dc;background:#fffefa;border-radius:10px;padding:11px 12px;min-width:0}
+.ep-feature-form{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;align-items:center}
+.ep-feature-table{width:100%;border-collapse:collapse;min-width:540px}.ep-feature-table th,.ep-feature-table td{text-align:left;padding:12px;border-bottom:1px solid #f0eadf;font-size:12px}.ep-feature-table th{color:#9b9387;font-size:9px;letter-spacing:1px}
+.ep-feature-muted{color:#89847b;font-size:12px}.ep-feature-pill{display:inline-block;padding:5px 9px;border-radius:30px;background:#e3eee4;color:#52785c;font-size:10px}
+.ep-feature-notice{padding:13px 0;border-bottom:1px solid #eee8dc}.ep-feature-notice:last-child{border:0}.ep-feature-notice b{font-size:13px}.ep-feature-notice p{font-size:12px;line-height:1.6;color:#777166;margin:5px 0}.ep-feature-notice small{font-size:10px;color:#989084}
+.ep-feature-report{background:#fffefa;border:1px solid #eee8dc;border-radius:14px;padding:22px;margin-top:15px}.ep-feature-report h2{font-family:Manrope}.ep-feature-report .report-stat{display:inline-block;margin:8px 22px 8px 0}.ep-feature-report .report-stat strong{display:block;font-size:24px}
+@media(max-width:850px){.ep-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ep-feature-form{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.ep-feature-grid{grid-template-columns:1fr 1fr}.ep-feature-form{grid-template-columns:1fr}.ep-feature-card{padding:14px}.ep-feature-card strong{font-size:23px}}
+@media print{body *{visibility:hidden!important}.ep-feature-report,.ep-feature-report *{visibility:visible!important}.ep-feature-report{position:absolute;left:0;top:0;width:100%;border:0;box-shadow:none}.ep-no-print{display:none!important}}
